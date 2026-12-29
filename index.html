@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Prancheta de quadrinhos</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 3h10v18H3zM15 3h6v8h-6zM15 13h6v8h-6z' fill='%231a74a8'/%3E%3C/svg%3E">
+  <script>
+    // Antes do CSS, para não piscar o tema errado.
+    try { const t = localStorage.getItem('quadrinhos.tema'); if (t) document.documentElement.dataset.tema = t; } catch {}
+  </script>
+</head>
+<body data-tela="pagina">
+  <header class="topo">
+    <button id="abrir-quadros" class="nome" title="Seus quadrinhos"><i data-icon="quadros"></i><span id="nome">Quadro</span></button>
+    <button id="voltar" class="nome so-desenho" title="Voltar à página"><i data-icon="voltar"></i><span id="nome-volta">Página</span></button>
+    <span id="salvo" class="salvo" role="status"></span>
+    <span class="espaco"></span>
+    <button id="desfazer" class="icone" aria-label="Desfazer" title="Desfazer (Ctrl+Z)"><i data-icon="desfazer"></i></button>
+    <button id="refazer" class="icone" aria-label="Refazer" title="Refazer (Ctrl+Shift+Z)"><i data-icon="refazer"></i></button>
+    <button id="ver-p-layout" class="icone so-compacto so-pagina" aria-label="Layout da página" aria-expanded="false"><i data-icon="layout"></i></button>
+    <button id="ver-p-quadro" class="icone so-compacto so-pagina" aria-label="Quadro selecionado" aria-expanded="false"><i data-icon="ajustes"></i></button>
+    <button id="ver-ajustes" class="icone so-compacto so-desenho" aria-label="Ajustes da ferramenta" aria-expanded="false"><i data-icon="ajustes"></i></button>
+    <button id="ver-camadas" class="icone so-compacto so-desenho" aria-label="Camadas" aria-expanded="false"><i data-icon="camadas"></i></button>
+    <button id="tema" class="icone" aria-label="Alternar tema claro e escuro" title="Tema claro/escuro"><i data-icon="tema"></i></button>
+    <button id="exportar" class="icone" aria-label="Exportar" title="Exportar"><i data-icon="exportar"></i></button>
+  </header>
+
+  <nav id="ferramentas" class="trilho so-desenho" aria-label="Ferramentas"></nav>
+  <nav id="ferramentas-pagina" class="trilho so-pagina" aria-label="Ferramentas da página"></nav>
+
+  <main id="palco" class="palco">
+    <canvas id="tela" class="so-desenho" aria-label="Área de desenho"></canvas>
+    <canvas id="tela-pagina" class="so-pagina" aria-label="Página"></canvas>
+    <div id="ponta" class="ponta" hidden></div>
+    <div class="rodape">
+    <div class="zoom">
+      <button id="menos-zoom" class="icone" aria-label="Diminuir zoom"><i data-icon="menos"></i></button>
+      <button id="ajustar" title="Enquadrar (0)" aria-label="Enquadrar na tela"><span id="porcento">100%</span></button>
+      <button id="mais-zoom" class="icone" aria-label="Aumentar zoom"><i data-icon="mais"></i></button>
+    </div>
+    <div id="navegar" class="pilula so-desenho">
+      <button id="quadro-antes" class="icone" aria-label="Quadro anterior"><i data-icon="anterior"></i></button>
+      <span id="quadro-pos"></span>
+      <button id="quadro-depois" class="icone" aria-label="Próximo quadro"><i data-icon="proximo"></i></button>
+    </div>
+    <div id="navegar-pagina" class="pilula so-pagina">
+      <button id="pagina-antes" class="icone" aria-label="Página anterior" title="Página anterior (Page Up)"><i data-icon="anterior"></i></button>
+      <button id="pagina-pos" title="Ver as páginas da HQ"></button>
+      <button id="pagina-depois" class="icone" aria-label="Próxima página" title="Próxima página (Page Down)"><i data-icon="proximo"></i></button>
+      <button id="pagina-nova" class="icone" aria-label="Nova página depois desta" title="Nova página depois desta"><i data-icon="mais"></i></button>
+    </div>
+    <button id="desenhar" class="principal so-pagina" title="Desenhar neste quadro (Enter)"><i data-icon="lapis"></i><span>Desenhar</span></button>
+    <button id="recolher" class="icone recolher" aria-label="Recolher ou mostrar as ferramentas" title="Recolher ferramentas (H)"><i data-icon="recolher"></i></button>
+    </div>
+    <output id="medidor" class="medidor" hidden></output>
+    <p id="aviso" class="aviso" role="status" hidden></p>
+  </main>
+
+  <aside class="painel" aria-label="Ajustes e camadas">
+    <section class="p-layout so-pagina">
+      <h2>Layout da página</h2>
+      <div id="layouts" class="layouts"></div>
+      <label class="faixa"><span>Espaço entre quadros</span><output id="v-calha"></output><input id="calha" type="range" min="0" max="120"></label>
+      <label class="faixa"><span>Margem</span><output id="v-margem"></output><input id="margem" type="range" min="0" max="240"></label>
+      <label class="faixa"><span>Contorno</span><output id="v-borda"></output><input id="borda" type="range" min="0" max="24"></label>
+    </section>
+    <section class="p-quadro so-pagina">
+      <h2 id="p-titulo">Quadro</h2>
+      <p id="p-dica" class="dica"></p>
+      <label class="chave" id="l-endireitar"><input id="endireitar" type="checkbox" checked><span>Endireitar as linhas</span></label>
+      <div id="p-acoes" class="acoes">
+        <div id="p-encaixe" class="par"><button id="p-preencher">Preencher</button><button id="p-caber">Caber inteiro</button></div>
+        <button id="p-colocar">Usar um quadro avulso</button>
+        <div class="linha"><span>Ordem de leitura</span><span class="espaco"></span>
+          <button id="p-antes" class="icone" aria-label="Ler antes" title="Ler antes"><i data-icon="anterior"></i></button>
+          <span id="p-ordem"></span>
+          <button id="p-depois" class="icone" aria-label="Ler depois" title="Ler depois"><i data-icon="proximo"></i></button>
+        </div>
+        <button id="p-excluir">Retirar da página</button>
+      </div>
+    </section>
+    <section class="ajustes so-desenho">
+      <h2 id="ferramenta-nome">Ferramenta</h2>
+      <label class="faixa"><span>Tamanho</span><output id="v-tamanho"></output><input id="tamanho" type="range" min="0" max="100" step="0.5"></label>
+      <label class="faixa" id="l-opacidade"><span>Opacidade</span><output id="v-opacidade"></output><input id="opacidade" type="range" min="5" max="100"></label>
+      <label class="faixa" id="l-suave"><span>Estabilizador</span><output id="v-suave"></output><input id="suave" type="range" min="0" max="100"></label>
+      <label class="chave" id="l-pressao"><input id="pressao" type="checkbox"><span>Reagir à pressão</span></label>
+      <div class="cores" id="cores">
+        <label class="cor-livre" title="Escolher outra cor"><input id="cor" type="color" aria-label="Escolher outra cor"></label>
+        <div id="amostras" class="amostras"></div>
+      </div>
+    </section>
+    <section class="camadas so-desenho">
+      <div class="linha"><h2>Camadas</h2><span class="espaco"></span>
+        <button id="c-subir" class="icone" aria-label="Subir camada" title="Subir"><i data-icon="subir"></i></button>
+        <button id="c-descer" class="icone" aria-label="Descer camada" title="Descer"><i data-icon="descer"></i></button>
+        <button id="c-excluir" class="icone" aria-label="Excluir camada" title="Excluir"><i data-icon="lixeira"></i></button>
+        <button id="c-nova" class="icone" aria-label="Nova camada" title="Nova"><i data-icon="mais"></i></button>
+      </div>
+      <ul id="lista-camadas"></ul>
+      <label class="faixa"><span>Opacidade da camada</span><output id="v-camada"></output><input id="c-opacidade" type="range" min="0" max="100"></label>
+    </section>
+  </aside>
+
+  <dialog id="d-quadros" aria-labelledby="t-quadros">
+    <div class="linha"><h2 id="t-quadros">Seus quadrinhos</h2><span class="espaco"></span><button class="icone" data-fechar aria-label="Fechar"><i data-icon="fechar"></i></button></div>
+    <h3 id="h-hqs">HQs</h3>
+    <ul id="lista-hqs" class="grade"></ul>
+    <h3 id="h-avulsos">Quadros avulsos</h3>
+    <ul id="lista-quadros" class="grade"></ul>
+    <form id="novo" method="dialog">
+      <h3>Criar</h3>
+      <div class="par tipo">
+        <label><input type="radio" name="tipo" value="hq" checked><span>HQ</span></label>
+        <label><input type="radio" name="tipo" value="quadro"><span>Quadro avulso</span></label>
+      </div>
+      <div class="campos">
+        <label class="largo">Nome<input id="n-nome" maxlength="60" autocomplete="off"></label>
+        <label class="largo">Formato<select id="n-formato"></select></label>
+        <label>Largura (px)<input id="n-largura" type="number" min="64" max="4096" required inputmode="numeric"></label>
+        <label>Altura (px)<input id="n-altura" type="number" min="64" max="4096" required inputmode="numeric"></label>
+      </div>
+      <button id="n-criar" class="principal" type="submit">Criar HQ</button>
+    </form>
+  </dialog>
+
+  <dialog id="d-hq" aria-label="Páginas da HQ">
+    <div class="linha"><input id="hq-nome" class="titulo" maxlength="60" autocomplete="off" aria-label="Nome da HQ" title="Toque para renomear"><button class="icone" data-fechar aria-label="Fechar"><i data-icon="fechar"></i></button></div>
+    <ul id="lista-paginas" class="grade"></ul>
+    <div class="acoes">
+      <button id="hq-nova" class="principal">Nova página</button>
+      <div class="par"><button id="hq-pdf">Exportar…</button><button id="hq-todas">Outras HQs e quadros</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="d-escolher" aria-labelledby="t-escolher">
+    <div class="linha"><h2 id="t-escolher">Escolha um quadro avulso</h2><span class="espaco"></span><button class="icone" data-fechar aria-label="Fechar"><i data-icon="fechar"></i></button></div>
+    <ul id="lista-escolher" class="grade"></ul>
+  </dialog>
+
+  <dialog id="d-exportar" aria-labelledby="t-exportar">
+    <div class="linha"><h2 id="t-exportar">Exportar</h2><span class="espaco"></span><button class="icone" data-fechar aria-label="Fechar"><i data-icon="fechar"></i></button></div>
+    <p>Em 2x os traços são redesenhados no tamanho maior, sem ampliar pixels.</p>
+    <h3 id="h-png">Imagem (PNG)</h3>
+    <div class="opcoes" id="escalas"></div>
+    <div id="bloco-pdf">
+      <h3 id="h-pdf">HQ completa (PDF)</h3>
+      <div class="opcoes" id="escalas-pdf"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

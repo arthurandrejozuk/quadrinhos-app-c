@@ -1,0 +1,7 @@
+node_modules
+dist
+.claude
+.git
+PROJETO.md
+*.log
+.env*
