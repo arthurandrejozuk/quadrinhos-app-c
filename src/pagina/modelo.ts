@@ -1,4 +1,4 @@
-import { newId } from '../model';
+import { newId } from '../dados/model';
 
 /**
  * Um quadro posicionado na página. Funciona como uma janela sobre o desenho:

@@ -33,6 +33,8 @@
     <canvas id="tela" class="so-desenho" aria-label="Área de desenho"></canvas>
     <canvas id="tela-pagina" class="so-pagina" aria-label="Página"></canvas>
     <div id="ponta" class="ponta" hidden></div>
+    <button id="ver-inserir" class="puxador so-desenho" aria-expanded="false" title="Colocar este desenho num quadrinho (I)"><i data-icon="inserir"></i><span>Inserir</span></button>
+    <button id="ver-desenhos" class="puxador so-pagina" aria-expanded="false" title="Colocar um desenho nesta página (I)"><i data-icon="desenhos"></i><span>Desenhos</span></button>
     <div class="rodape">
     <div class="zoom">
       <button id="menos-zoom" class="icone" aria-label="Diminuir zoom"><i data-icon="menos"></i></button>
@@ -57,6 +59,20 @@
     <p id="aviso" class="aviso" role="status" hidden></p>
   </main>
 
+  <aside id="inserir" class="gaveta so-desenho" aria-labelledby="t-inserir">
+    <div class="linha"><h2 id="t-inserir">Inserir em…</h2><span class="espaco"></span><button data-fechar-gaveta class="icone" aria-label="Fechar"><i data-icon="fechar"></i></button></div>
+    <p id="i-dica" class="dica"></p>
+    <div id="lista-inserir"></div>
+  </aside>
+  <aside id="desenhos" class="gaveta so-pagina" aria-labelledby="t-desenhos">
+    <div class="linha"><h2 id="t-desenhos">Desenhos</h2><span class="espaco"></span><button data-fechar-gaveta class="icone" aria-label="Fechar"><i data-icon="fechar"></i></button></div>
+    <p id="d-dica" class="dica"></p>
+    <h3 id="h-l-avulsos">Avulsos</h3>
+    <ul id="l-avulsos" class="grade"></ul>
+    <h3 id="h-l-usados">Já usados em páginas <small>coloca uma cópia</small></h3>
+    <ul id="l-usados" class="grade"></ul>
+  </aside>
+
   <aside class="painel" aria-label="Ajustes e camadas">
     <section class="p-layout so-pagina">
       <h2>Layout da página</h2>
@@ -71,7 +87,7 @@
       <label class="chave" id="l-endireitar"><input id="endireitar" type="checkbox" checked><span>Endireitar as linhas</span></label>
       <div id="p-acoes" class="acoes">
         <div id="p-encaixe" class="par"><button id="p-preencher">Preencher</button><button id="p-caber">Caber inteiro</button></div>
-        <button id="p-colocar">Usar um quadro avulso</button>
+        <button id="p-colocar">Usar um desenho pronto</button>
         <div class="linha"><span>Ordem de leitura</span><span class="espaco"></span>
           <button id="p-antes" class="icone" aria-label="Ler antes" title="Ler antes"><i data-icon="anterior"></i></button>
           <span id="p-ordem"></span>
@@ -132,11 +148,6 @@
       <button id="hq-nova" class="principal">Nova página</button>
       <div class="par"><button id="hq-pdf">Exportar…</button><button id="hq-todas">Outras HQs e quadros</button></div>
     </div>
-  </dialog>
-
-  <dialog id="d-escolher" aria-labelledby="t-escolher">
-    <div class="linha"><h2 id="t-escolher">Escolha um quadro avulso</h2><span class="espaco"></span><button class="icone" data-fechar aria-label="Fechar"><i data-icon="fechar"></i></button></div>
-    <ul id="lista-escolher" class="grade"></ul>
   </dialog>
 
   <dialog id="d-exportar" aria-labelledby="t-exportar">

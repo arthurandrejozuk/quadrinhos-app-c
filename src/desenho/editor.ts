@@ -1,9 +1,9 @@
-import { strokeBounds } from './engine/painter';
-import { BRUSHES } from './engine/brushes';
-import { Raster } from './engine/raster';
-import { newId, newLayer, type BrushId, type Layer, type Quadro, type Stroke, type StrokeStyle, type ToolId } from './model';
+import { strokeBounds } from '../engine/painter';
+import { BRUSHES } from '../engine/brushes';
+import { Raster } from '../engine/raster';
+import { newId, newLayer, type BrushId, type Layer, type Quadro, type Stroke, type StrokeStyle, type ToolId } from '../dados/model';
 import { loadToolState, saveToolState, type ToolSettings } from './tools';
-import { View } from './view';
+import { View } from '../engine/view';
 
 const MAX_UNDO = 200;
 type Event = 'conteudo' | 'ferramenta' | 'vista' | 'aviso';

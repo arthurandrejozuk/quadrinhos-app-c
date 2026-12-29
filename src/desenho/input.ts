@@ -1,5 +1,5 @@
 import type { Editor } from './editor';
-import { pinchView, type Point as Finger } from './view';
+import { pinchView, type Point as Finger } from '../engine/view';
 
 /** Um segundo dedo dentro deste prazo transforma o traço em gesto de zoom. */
 const GESTURE_GRACE = 250;

@@ -1,6 +1,6 @@
 import { strokeBounds } from '../engine/painter';
 import { renderFlat } from '../engine/raster';
-import type { Quadro } from '../model';
+import type { Quadro } from '../dados/model';
 import { tracePath, type Frame, type Pagina } from './modelo';
 
 /** Imagem de um quadro, com a janela em que foi gerada. */

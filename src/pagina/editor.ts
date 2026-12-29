@@ -1,5 +1,5 @@
-import type { Quadro } from '../model';
-import { View, pinchView, type Point } from '../view';
+import type { Quadro } from '../dados/model';
+import { View, pinchView, type Point } from '../engine/view';
 import {
   applyTemplate, boxFrom, contains, ELLIPSE, fitContent, newFrame, outline, rounded, tracePath,
   type Box, type Frame, type Pagina,

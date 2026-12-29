@@ -1,4 +1,4 @@
-import { intersects, unionRect, type Layer, type Quadro, type Rect, type Stroke, type StrokeStyle } from '../model';
+import { intersects, unionRect, type Layer, type Quadro, type Rect, type Stroke, type StrokeStyle } from '../dados/model';
 import { BRUSHES, getGrainTile } from './brushes';
 import { StrokePainter } from './painter';
 

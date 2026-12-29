@@ -1,5 +1,5 @@
 import type { Quadro } from './model';
-import { newHq, type Hq, type Pagina } from './pagina/modelo';
+import { newHq, type Hq, type Pagina } from '../pagina/modelo';
 
 export interface QuadroMeta { id: string; name: string; width: number; height: number; updatedAt: number; thumb: string }
 export interface PaginaSalva { id: string; pagina: Pagina; thumb: string }
@@ -136,8 +136,8 @@ export async function loadQuadro(id: string): Promise<Quadro | undefined> {
 
 export interface HqSalva { hq: Hq; paginas: PaginaSalva[] }
 
-/** HQs com suas páginas em ordem, e os quadros que não estão em nenhuma página. */
-export async function listar(): Promise<{ hqs: HqSalva[]; avulsos: QuadroMeta[] }> {
+/** HQs com suas páginas em ordem; os quadros avulsos e os que já estão em alguma página. */
+export async function listar(): Promise<{ hqs: HqSalva[]; avulsos: QuadroMeta[]; usados: QuadroMeta[] }> {
   const tx = (await db()).transaction(['indice', 'paginas', 'hqs']);
   const [hqs, paginas, quadros] = await Promise.all([
     wrap(tx.objectStore('hqs').getAll() as IDBRequest<Hq[]>),
@@ -147,10 +147,12 @@ export async function listar(): Promise<{ hqs: HqSalva[]; avulsos: QuadroMeta[] 
   const byId = new Map(paginas.map((p) => [p.id, p]));
   const used = new Set(paginas.flatMap((p) => p.pagina.frames.map((f) => f.quadroId)));
   const recente = (h: HqSalva) => Math.max(h.hq.updatedAt, ...h.paginas.map((p) => p.pagina.updatedAt));
+  quadros.sort((a, b) => b.updatedAt - a.updatedAt);
   return {
     hqs: hqs
       .map((hq) => ({ hq, paginas: hq.paginas.flatMap((id) => byId.get(id) ?? []) }))
       .sort((a, b) => recente(b) - recente(a)),
-    avulsos: quadros.filter((q) => !used.has(q.id)).sort((a, b) => b.updatedAt - a.updatedAt),
+    avulsos: quadros.filter((q) => !used.has(q.id)),
+    usados: quadros.filter((q) => used.has(q.id)),
   };
 }

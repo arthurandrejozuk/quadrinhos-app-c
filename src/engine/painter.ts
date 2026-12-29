@@ -1,4 +1,4 @@
-import { unionRect, type Rect, type StrokeStyle } from '../model';
+import { unionRect, type Rect, type StrokeStyle } from '../dados/model';
 import { BRUSHES, TIP_VARIANTS, getTip, hash, type BrushSpec } from './brushes';
 
 /**

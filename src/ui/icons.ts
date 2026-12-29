@@ -21,6 +21,8 @@ const P: Record<string, string> = {
   voltar: '<path d="M14.5 5L7.5 12l7 7"/>',
   anterior: '<path d="M14.5 5L7.5 12l7 7"/>',
   proximo: '<path d="M9.5 5l7 7-7 7"/>',
+  desenhos: '<path d="M4 7v13h13M8 4h12v12H8z"/><path d="M10.500 13.500c1-4 3-5.500 3.500-3.500s1 2.500 3.500-1.500"/>',
+  inserir: '<path d="M10 7V4h10v16H10v-3M3 12h11M10.5 8.500L14 12l-3.500 3.500"/>',
   layout: '<path d="M4 4h16v16H4zM4 11h16M13 11v9"/>',
   mover: '<path d="M6 3.5l12.5 8-5.5 1.3-3 5.2z"/>',
   retangulo: '<path d="M4 6h16v12H4z"/>',

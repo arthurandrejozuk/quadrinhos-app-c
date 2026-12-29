@@ -1,4 +1,4 @@
-import type { ToolId } from './model';
+import type { ToolId } from '../dados/model';
 
 export interface ToolSettings { size: number; opacity: number; smooth: number; pressure: boolean }
 export interface ToolInfo { id: ToolId; name: string; label: string; group: 'traco' | 'pincel' | 'borracha'; defaults: ToolSettings }

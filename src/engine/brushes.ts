@@ -1,4 +1,4 @@
-import type { BrushId } from '../model';
+import type { BrushId } from '../dados/model';
 
 export type TipShape = 'redondo' | 'macio' | 'giz';
 
